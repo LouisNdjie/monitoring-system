@@ -470,7 +470,7 @@ The objective is to provide useful process management capabilities without unnec
 
 Development will progress through clearly defined stages.
 
-- [ ] **Phase 1 — Project foundation**
+- [x] **Phase 1 — Project foundation**
 
   - Establish the project structure.
   - Configure CMake.
@@ -560,8 +560,6 @@ These extensions will be considered as the core architecture matures.
 ## Contributing
 
 Contributions, suggestions, and technical discussions are welcome.
-
-Before contributing, please consult the documentation in the `docs/` directory.
 
 Changes should respect the project's modular architecture and coding conventions.
 
