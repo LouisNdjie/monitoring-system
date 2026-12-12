@@ -47,5 +47,3 @@ char* getCpuName(){
     fclose(cpuFileInfo);
     return cpuName;
 }
-
-unsigned int getCpuCoresCount(){}
