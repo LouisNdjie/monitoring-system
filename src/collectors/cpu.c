@@ -27,7 +27,7 @@ char* getCpuName(){
 
     while(getline(&line, &lenght, cpuFileInfo) != -1)
     {
-        if(strncmp(line, "model name", 8) == 0)
+        if(strncmp(line, "model name", 10) == 0)
         {
             char* seperator = strchr(line, ':');
             if (seperator != NULL)
@@ -46,4 +46,36 @@ char* getCpuName(){
     free(line); //Free the memory allocated for the line buffer
     fclose(cpuFileInfo);
     return cpuName;
+}
+
+// Implementation for getting CPU cores count
+unsigned int getCpuCores(){
+    FILE* cpuFileInfo = fopen("/proc/cpuinfo", "r"); //Open the file /proc/cpuinfo which contains CPU informations in read mode
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open /proc/cpuinfo");
+        return 0;
+    }
+
+    unsigned int cpuCores = 0;
+
+    char* line = NULL;
+    size_t lenght = 0;
+
+    while(getline(&line, &lenght, cpuFileInfo) != -1)
+    {
+        if(strncmp(line, "cpu cores", 9) == 0)
+        {
+            char* seperator = strchr(line, ':');
+            if (seperator != NULL)
+            {
+                seperator += 2; //Move separator pointer to the start of the CPU cores count (skip ": ")
+                cpuCores = strtoul(seperator, NULL, 10); //Convert the string to an unsigned integer
+            }
+            break; //Exit the loop after finding the CPU cores count
+        }
+    }
+    free(line); //Free the memory allocated for the line buffer
+    fclose(cpuFileInfo);
+    return cpuCores;
 }
