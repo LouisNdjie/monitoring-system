@@ -8,7 +8,6 @@
 char* getCpuName();
 
 unsigned int getCpuCores();
-unsigned int getCpuCoresCount();
 unsigned int getCpuThreads();
 float getCpuFrequency();
 bool isVirtualizationSupported();

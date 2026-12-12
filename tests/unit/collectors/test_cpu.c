@@ -7,11 +7,13 @@ int main(void)
 {
     char* cpuName = getCpuName();
     unsigned int cpuCores = getCpuCores();
+    unsigned int cpuThreads = getCpuThreads();
 
-    if (cpuName != NULL && cpuCores > 0)
+    if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0)
     {
         printf("CPU Name: %s\n", cpuName);
         printf("CPU Cores: %u\n", cpuCores);
+        printf("CPU Threads: %u\n", cpuThreads);
         free(cpuName); // Free the allocated memory for CPU name
         return EXIT_SUCCESS;
     }

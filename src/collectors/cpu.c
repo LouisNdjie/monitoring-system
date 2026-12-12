@@ -79,3 +79,19 @@ unsigned int getCpuCores(){
     fclose(cpuFileInfo);
     return cpuCores;
 }
+
+// Implementation for getting CPU threads count
+unsigned int getCpuThreads(){
+    long numThreads = sysconf(_SC_NPROCESSORS_ONLN); //Get the number of online processors (threads)
+    
+    if (numThreads == -1) {
+        perror("Failed to get number of CPU threads");
+        return 0;
+    }else if (numThreads < 0) {
+        fprintf(stderr, "Invalid number of CPU threads: %ld\n", numThreads);
+        return 0;
+    }
+
+    return (unsigned int)numThreads;
+
+}
