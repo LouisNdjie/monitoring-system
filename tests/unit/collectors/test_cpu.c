@@ -1,7 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#include "linux_monitor/collectors/cpu.h"
+#include "../../../include/linux_monitor/collectors/cpu.h"
 
 int main(void)
 {
