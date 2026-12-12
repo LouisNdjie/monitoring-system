@@ -1,0 +1,51 @@
+#include "../../include/linux_monitor/collectors/cpu.h"
+
+#include <stdio.h>      // fopen, fgets, getline, fclose, FILE
+#include <stdlib.h>     // malloc, free, strtoull
+#include <string.h>     // strcmp, strncmp, strlen, strtok
+#include <stdint.h>     // uint64_t
+#include <stdbool.h>    // bool
+#include <stddef.h>     // size_t
+#include <errno.h>      // errno
+#include <unistd.h>     // sysconf
+#include <ctype.h>      // isdigit
+#include <dirent.h>     // opendir, readdir, closedir
+#include <limits.h>     // limites des types
+
+// Implementation for getting CPU name
+char* getCpuName(){
+    FILE * cpuFileInfo = fopen("/proc/cpuinfo", "r"); //Open the file /proc/cpuinfo which contains CPU informations in read mode
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open /proc/cpuinfo");
+        return NULL;
+    }
+    char* cpuName = NULL;
+
+    char* line = NULL;
+    size_t lenght = 0;
+
+    while(getline(&line, &lenght, cpuFileInfo) != -1)
+    {
+        if(strncmp(line, "model name", 10) == 0)
+        {
+            char* seperator = strchr(line, ':');
+            if (seperator != NULL)
+            {
+                seperator += 2; //Move separator pointer to the start of the CPU name (skip ": ")
+                cpuName = malloc(strlen(seperator) + 1); //Allocate memory for the CPU name
+                if (cpuName != NULL)
+                {
+                    strcpy(cpuName, seperator); //Copy the CPU name to the allocated memory
+                    cpuName[strcspn(cpuName, "\n")] = 0; //Remove the newline character at the end of the CPU name
+                }
+            }
+            break; //Exit the loop after finding the CPU name
+        }
+    }
+    free(line); //Free the memory allocated for the line buffer
+    fclose(cpuFileInfo);
+    return cpuName;
+}
+
+unsigned int getCpuCoresCount(){}
