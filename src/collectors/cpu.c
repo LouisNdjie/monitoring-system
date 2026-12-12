@@ -27,7 +27,7 @@ char* getCpuName(){
 
     while(getline(&line, &lenght, cpuFileInfo) != -1)
     {
-        if(strncmp(line, "model name", 10) == 0)
+        if(strncmp(line, "model name", 8) == 0)
         {
             char* seperator = strchr(line, ':');
             if (seperator != NULL)
