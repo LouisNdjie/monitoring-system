@@ -14,9 +14,10 @@ int main(void)
     float cacheMemory = memoryOfCache();
     unsigned int processCount = getCpuProcessCount();
     unsigned int socketCount = getCpuSocketCount();
-
+    CpuStat cpuStat;
+    int value = getCpuConstant(&cpuStat);
     if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0 && cpuFrequency > 0.0f && cacheLevel > 0 && cacheMemory > 0.0f 
-    && processCount > 0 && socketCount > 0)
+    && processCount > 0 && socketCount > 0 && value == 0)
     {
         printf("CPU Name: %s\n", cpuName);
         printf("CPU Cores: %u\n", cpuCores);
@@ -27,6 +28,17 @@ int main(void)
         printf("Cache Memory: %.2f KB\n", cacheMemory);
         printf("Process Count: %u\n", processCount);
         printf("Socket Count: %u\n", socketCount);
+        printf("CPU Usage Statistics:\n");
+        printf("User: %lu\n", cpuStat.user);
+        printf("Nice: %lu\n", cpuStat.nice);
+        printf("System: %lu\n", cpuStat.system);
+        printf("Idle: %lu\n", cpuStat.idle);
+        printf("Iowait: %lu\n", cpuStat.iowait);
+        printf("Irq: %lu\n", cpuStat.irq);
+        printf("Softirq: %lu\n", cpuStat.softirq);
+        printf("Steal: %lu\n", cpuStat.steal);
+        printf("Guest: %lu\n", cpuStat.guest);
+        printf("Guest Nice: %lu\n", cpuStat.guest_nice);
         free(cpuName); // Free the allocated memory for CPU name
         return EXIT_SUCCESS;
     }

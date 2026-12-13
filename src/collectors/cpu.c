@@ -269,3 +269,38 @@ unsigned int getCpuSocketCount(){
     fclose(cpuFileInfo);
     return socketCount;
 }
+
+// Implementation for getting CPU constant usage statistics
+int getCpuConstant(CpuStat* cpuStat){
+    FILE* cpuFileInfo = fopen("/proc/stat", "r"); //Open the file /proc/stat which contains CPU usage statistics in read mode
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open /proc/stat");
+        return -1;
+    }
+
+    char* line = NULL;
+    size_t lenght = 0;
+
+    while(getline(&line, &lenght, cpuFileInfo) != -1)
+    {
+        if(strncmp(line, "cpu ", 4) == 0) //Check for the line starting with "cpu "
+        {
+            sscanf(line, "cpu %lu %lu %lu %lu %lu %lu %lu %lu %lu %lu",
+                   &cpuStat->user,
+                   &cpuStat->nice,
+                   &cpuStat->system,
+                   &cpuStat->idle,
+                   &cpuStat->iowait,
+                   &cpuStat->irq,
+                   &cpuStat->softirq,
+                   &cpuStat->steal,
+                   &cpuStat->guest,
+                   &cpuStat->guest_nice);
+            break; //Exit the loop after reading the CPU statistics
+        }
+    }
+    free(line); //Free the memory allocated for the line buffer
+    fclose(cpuFileInfo);
+    return 0; //Return success
+}
