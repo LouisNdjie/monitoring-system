@@ -196,3 +196,43 @@ float memoryOfCache(){
     fclose(cpuFileInfo);
     return cacheSize;
 }
+
+// Implementation for getting the number of processes running on the CPU
+unsigned int getCpuProcessCount()
+{
+    DIR* procDir = opendir("/proc"); //Open the /proc directory which contains information about running processes
+
+    if(procDir == NULL){ //Check if the directory was opened successfully
+        perror("Failed to open /proc directory");
+        return 0;
+    }
+
+    unsigned int processCount = 0;
+    struct dirent* entry;
+
+    while((entry = readdir(procDir)) != NULL) //Read each entry in the /proc directory
+    {
+        if(entry->d_type == DT_DIR) //Check if the entry is a directory
+        {
+            const char* dirName = entry->d_name;
+            bool isNumeric = true;
+
+            for(size_t i = 0; i < strlen(dirName); ++i) //Check if the directory name is numeric (indicating a process ID)
+            {
+                if(!isdigit(dirName[i]))
+                {
+                    isNumeric = false;
+                    break;
+                }
+            }
+
+            if(isNumeric) //If the directory name is numeric, increment the process count
+            {
+                ++processCount;
+            }
+        }
+    }
+
+    closedir(procDir); //Close the /proc directory
+    return processCount; //Return the total number of processes
+}

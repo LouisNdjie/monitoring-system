@@ -12,7 +12,10 @@ int main(void)
     bool virtualizationSupported = isVirtualizationSupported();
     unsigned int cacheLevel = levelOfCache();
     float cacheMemory = memoryOfCache();
-    if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0 && cpuFrequency > 0.0f && cacheLevel > 0 && cacheMemory > 0.0f)
+    unsigned int processCount = getCpuProcessCount();
+
+    if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0 && cpuFrequency > 0.0f && cacheLevel > 0 && cacheMemory > 0.0f 
+    && processCount > 0)
     {
         printf("CPU Name: %s\n", cpuName);
         printf("CPU Cores: %u\n", cpuCores);
@@ -21,6 +24,7 @@ int main(void)
         printf("Virtualization Supported: %s\n", virtualizationSupported ? "Yes" : "No");
         printf("Cache Level: %u\n", cacheLevel);
         printf("Cache Memory: %.2f KB\n", cacheMemory);
+        printf("Process Count: %u\n", processCount);
         free(cpuName); // Free the allocated memory for CPU name
         return EXIT_SUCCESS;
     }
