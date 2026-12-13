@@ -126,3 +126,31 @@ float getCpuBaseFrequency(){
     fclose(cpuFileInfo);
     return cpuFrequency;
 }
+// Implementation for checking if virtualization is supported
+bool isVirtualizationSupported(){
+    FILE* cpuFileInfo = fopen("/proc/cpuinfo", "r"); //Open the file /proc/cpuinfo which contains CPU informations in read mode
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open /proc/cpuinfo");
+        return false;
+    }
+
+    bool virtualizationSupported = false;
+    char* line = NULL;
+    size_t lenght = 0;
+
+    while(getline(&line, &lenght, cpuFileInfo) != -1)
+    {
+        if(strncmp(line, "flags", 5) == 0)
+        {
+            if(strstr(line, "vmx") != NULL || strstr(line, "svm") != NULL) //Check for Intel (vmx) or AMD (svm) virtualization support
+            {
+                virtualizationSupported = true;
+            }
+            break; //Exit the loop after finding the flags
+        }
+    }
+    free(line); //Free the memory allocated for the line buffer
+    fclose(cpuFileInfo);
+    return virtualizationSupported;
+}

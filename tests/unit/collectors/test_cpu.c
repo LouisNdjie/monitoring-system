@@ -9,6 +9,7 @@ int main(void)
     unsigned int cpuCores = getCpuCores();
     unsigned int cpuThreads = getCpuThreads();
     float cpuFrequency = getCpuBaseFrequency();
+    bool virtualizationSupported = isVirtualizationSupported();
 
     if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0 && cpuFrequency > 0.0f)
     {
@@ -16,6 +17,7 @@ int main(void)
         printf("CPU Cores: %u\n", cpuCores);
         printf("CPU Threads: %u\n", cpuThreads);
         printf("CPU Frequency: %.2f MHz\n", cpuFrequency);
+        printf("Virtualization Supported: %s\n", virtualizationSupported ? "Yes" : "No");
         free(cpuName); // Free the allocated memory for CPU name
         return EXIT_SUCCESS;
     }
