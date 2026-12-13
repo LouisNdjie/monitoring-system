@@ -236,3 +236,36 @@ unsigned int getCpuProcessCount()
     closedir(procDir); //Close the /proc directory
     return processCount; //Return the total number of processes
 }
+// Implementation for getting the number of CPU sockets
+unsigned int getCpuSocketCount(){
+    FILE* cpuFileInfo = fopen("/proc/cpuinfo", "r"); //Open the file /proc/cpuinfo which contains CPU informations in read mode
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open /proc/cpuinfo");
+        return 0;
+    }
+
+    unsigned int socketCount = 0;
+    char* line = NULL;
+    size_t lenght = 0;
+
+    while(getline(&line, &lenght, cpuFileInfo) != -1)
+    {
+        if(strncmp(line, "physical id", 11) == 0)
+        {
+            char* seperator = strchr(line, ':');
+            if (seperator != NULL)
+            {
+                seperator += 2; //Move separator pointer to the start of the physical id (skip ": ")
+                unsigned int physicalId = strtoul(seperator, NULL, 10); //Convert the string to an unsigned integer
+                if(physicalId + 1 > socketCount) //Update the socket count if a new physical id is found
+                {
+                    socketCount = physicalId + 1;
+                }
+            }
+        }
+    }
+    free(line); //Free the memory allocated for the line buffer
+    fclose(cpuFileInfo);
+    return socketCount;
+}

@@ -13,9 +13,10 @@ int main(void)
     unsigned int cacheLevel = levelOfCache();
     float cacheMemory = memoryOfCache();
     unsigned int processCount = getCpuProcessCount();
+    unsigned int socketCount = getCpuSocketCount();
 
     if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0 && cpuFrequency > 0.0f && cacheLevel > 0 && cacheMemory > 0.0f 
-    && processCount > 0)
+    && processCount > 0 && socketCount > 0)
     {
         printf("CPU Name: %s\n", cpuName);
         printf("CPU Cores: %u\n", cpuCores);
@@ -25,6 +26,7 @@ int main(void)
         printf("Cache Level: %u\n", cacheLevel);
         printf("Cache Memory: %.2f KB\n", cacheMemory);
         printf("Process Count: %u\n", processCount);
+        printf("Socket Count: %u\n", socketCount);
         free(cpuName); // Free the allocated memory for CPU name
         return EXIT_SUCCESS;
     }
