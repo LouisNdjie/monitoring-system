@@ -2,6 +2,7 @@
 #define LINUX_MONITOR_COLLECTORS_CPU_H
 
 #include <stdbool.h>    // bool
+#include <stdint.h>     // uint64_t
 
 // CPU collector declarations
 

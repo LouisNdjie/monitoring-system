@@ -3,8 +3,6 @@
 #include <stdio.h>      // fopen, fgets, getline, fclose, FILE
 #include <stdlib.h>     // malloc, free, strtoull
 #include <string.h>     // strcmp, strncmp, strlen, strtok
-#include <stdint.h>     // uint64_t
-#include <stdbool.h>    // bool
 #include <stddef.h>     // size_t
 #include <errno.h>      // errno
 #include <unistd.h>     // sysconf
