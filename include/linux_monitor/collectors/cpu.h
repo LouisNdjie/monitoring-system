@@ -15,6 +15,6 @@ unsigned int levelOfCache();
 float memoryOfCache(unsigned int level);
 unsigned int getCpuProcessCount();
 unsigned int getCpuSocketCount();
-unsigned int getCpuBaseFrequency();
+
 
 #endif // LINUX_MONITOR_COLLECTORS_CPU_H
