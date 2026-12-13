@@ -175,3 +175,24 @@ unsigned int levelOfCache(){
     fclose(cpuFileInfo);
     return cacheLevel;
 }
+
+// Implementation for getting the memory of cache
+float memoryOfCache(){
+    FILE* cpuFileInfo = fopen("/sys/devices/system/cpu/cpu0/cache/index0/size", "r"); //Open the file which contains the cache size information
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open cache size file");
+        return 0.0f;
+    }
+
+    float cacheSize = 0.0f;
+    if(fscanf(cpuFileInfo, "%f", &cacheSize) != 1) //Read the cache size from the file
+    {
+        perror("Failed to read cache size");
+        fclose(cpuFileInfo);
+        return 0.0f;
+    }
+
+    fclose(cpuFileInfo);
+    return cacheSize;
+}

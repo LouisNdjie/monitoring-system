@@ -12,7 +12,7 @@ unsigned int getCpuThreads(); //logic core
 float getCpuBaseFrequency();
 bool isVirtualizationSupported();
 unsigned int levelOfCache();
-float memoryOfCache(unsigned int level);
+float memoryOfCache();
 unsigned int getCpuProcessCount();
 unsigned int getCpuSocketCount();
 
