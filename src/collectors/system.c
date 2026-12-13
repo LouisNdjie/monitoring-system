@@ -88,7 +88,7 @@ char* getSystemVersion(){
 // Implementation for getting kernel version
 char* getKernelVersion()
 {
-    struct utsame systemInfo;
+    struct utsname systemInfo;
     if (uname(&systemInfo) == -1) //Get the system information using uname
     {
         perror("Failed to get system information");
