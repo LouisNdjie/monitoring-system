@@ -84,3 +84,28 @@ char* getSystemVersion(){
     fclose(systemFileInfo);
     return systemVersion;
 }
+
+// Implementation for getting kernel version
+char* getKernelVersion()
+{
+    struct utsame systemInfo;
+    if (uname(&systemInfo) == -1) //Get the system information using uname
+    {
+        perror("Failed to get system information");
+        return NULL;
+    }
+
+    size_t versionLength = strlen(systemInfo.release);
+    char* kernelVersion = malloc(versionLength + 1); //Allocate memory for the kernel
+
+    if(kernelVersion == NULL) //Check if the memory was allocated successfully
+    {
+        perror("Failed to allocate memory for kernel version");
+        return NULL;
+    }
+
+    memcpy(kernelVersion, systemInfo.release, versionLength + 1); //Copy the kernel version to the allocated memory
+
+    return kernelVersion;
+
+}
