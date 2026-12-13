@@ -46,3 +46,41 @@ char* getSystemName(){
     return systemName;
 }
 
+// Implementation for getting system version
+char* getSystemVersion(){
+    FILE* systemFileInfo = fopen("/etc/os-release", "r"); //Open the file /etc/os-release which contains system informations in read mode
+
+    if(systemFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open /etc/os-release");
+        return NULL;
+    }
+
+    char* systemVersion = NULL;
+    char* line = NULL;
+    size_t length = 0;
+
+    while(getline(&line, &length, systemFileInfo) != -1)
+    {
+        if(strncmp(line, "VERSION=", 8) == 0)
+        {
+            char* separator = strchr(line, '=');
+            if (separator != NULL)
+            {
+                separator += 1; //Move separator pointer to the start of the system version (skip "=")
+                size_t versionLength = strlen(separator);
+                if (versionLength > 0 && separator[versionLength - 1] == '\n') {
+                    separator[versionLength - 1] = '\0'; // Remove the newline character at the end of the system version
+                }
+                systemVersion = malloc(strlen(separator) + 1); //Allocate memory for the system version
+                if (systemVersion != NULL)
+                {
+                    strcpy(systemVersion, separator); //Copy the system version to the allocated memory
+                }
+            }
+            break; //Exit the loop after finding the system version
+        }
+    }
+    free(line); //Free the memory allocated for the line buffer
+    fclose(systemFileInfo);
+    return systemVersion;
+}
