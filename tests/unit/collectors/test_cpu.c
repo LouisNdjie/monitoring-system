@@ -10,14 +10,16 @@ int main(void)
     unsigned int cpuThreads = getCpuThreads();
     float cpuFrequency = getCpuBaseFrequency();
     bool virtualizationSupported = isVirtualizationSupported();
+    unsigned int cacheLevel = levelOfCache();
 
-    if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0 && cpuFrequency > 0.0f)
+    if (cpuName != NULL && cpuCores > 0 && cpuThreads > 0 && cpuFrequency > 0.0f && cacheLevel > 0)
     {
         printf("CPU Name: %s\n", cpuName);
         printf("CPU Cores: %u\n", cpuCores);
         printf("CPU Threads: %u\n", cpuThreads);
         printf("CPU Frequency: %.2f MHz\n", cpuFrequency);
         printf("Virtualization Supported: %s\n", virtualizationSupported ? "Yes" : "No");
+        printf("Cache Level: %u\n", cacheLevel);
         free(cpuName); // Free the allocated memory for CPU name
         return EXIT_SUCCESS;
     }

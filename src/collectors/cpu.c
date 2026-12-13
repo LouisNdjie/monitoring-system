@@ -154,3 +154,24 @@ bool isVirtualizationSupported(){
     fclose(cpuFileInfo);
     return virtualizationSupported;
 }
+
+// Implementation for getting the level of cache
+unsigned int levelOfCache(){
+    FILE* cpuFileInfo = fopen("/sys/devices/system/cpu/cpu0/cache/index0/level", "r"); //Open the file which contains the cache level information
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open cache level file");
+        return 0;
+    }
+
+    unsigned int cacheLevel = 0;
+    if(fscanf(cpuFileInfo, "%u", &cacheLevel) != 1) //Read the cache level from the file
+    {
+        perror("Failed to read cache level");
+        fclose(cpuFileInfo);
+        return 0;
+    }
+
+    fclose(cpuFileInfo);
+    return cacheLevel;
+}
