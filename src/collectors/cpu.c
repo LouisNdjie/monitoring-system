@@ -95,3 +95,34 @@ unsigned int getCpuThreads(){
     return (unsigned int)numThreads;
 
 }
+
+// Implementation for getting CPU frequency
+float getCpuBaseFrequency(){
+    FILE* cpuFileInfo = fopen("/proc/cpuinfo", "r"); //Open the file /proc/cpuinfo which contains CPU informations in read mode
+
+    if(cpuFileInfo == NULL){ //Check if the file was opened successfully
+        perror("Failed to open /proc/cpuinfo");
+        return 0.0f;
+    }
+
+    float cpuFrequency = 0.0f;
+    char* line = NULL;
+    size_t lenght = 0;
+
+    while(getline(&line, &lenght, cpuFileInfo) != -1)
+    {
+        if(strncmp(line, "cpu MHz", 7) == 0)
+        {
+            char* seperator = strchr(line, ':');
+            if (seperator != NULL)
+            {
+                seperator += 2; //Move separator pointer to the start of the CPU frequency (skip ": ")
+                cpuFrequency = strtof(seperator, NULL); //Convert the string to a float
+            }
+            break; //Exit the loop after finding the CPU frequency
+        }
+    }
+    free(line); //Free the memory allocated for the line buffer
+    fclose(cpuFileInfo);
+    return cpuFrequency;
+}

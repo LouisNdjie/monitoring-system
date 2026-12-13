@@ -7,9 +7,9 @@
 
 char* getCpuName();
 
-unsigned int getCpuCores();
-unsigned int getCpuThreads();
-float getCpuFrequency();
+unsigned int getCpuCores(); //physic core
+unsigned int getCpuThreads(); //logic core
+float getCpuBaseFrequency();
 bool isVirtualizationSupported();
 unsigned int levelOfCache();
 float memoryOfCache(unsigned int level);
