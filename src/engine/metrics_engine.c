@@ -5,6 +5,7 @@
 #include <stdlib.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <string.h>
 
 static uint64_t getCpuTotal(const CpuStat *cpuStat) {
     return cpuStat->user 
