@@ -22,7 +22,11 @@ static uint64_t getCpuIdle(const CpuStat *cpuStat) {
 }
 
 // Initialization logic for the Metrics Engine (if needed)
-void metricsEngineInit() {
+void metricsEngineInit(MetricsEngine *engine) {
+    if (engine == NULL) {
+        return;
+    }
+    memset(engine, 0, sizeof(MetricsEngine));
 
 }
 
@@ -63,4 +67,46 @@ int calculateCpuMetrics(const CpuStat *previous, const CpuStat *current, CpuMetr
     metrics->usagePercent = ((double)(totalDiff - idleDiff) / (double)(totalDiff)) * 100.0;
 
     return 0; // Return success
+}
+
+MetricsStatus metricsEngineUpdateCpu(MetricsEngine *engine, const CpuStat *current, CpuMetrics *metrics)
+{
+    if (engine == NULL || current == NULL || metrics == NULL)
+        return METRICS_ERROR;
+
+    metrics->valid = false;
+
+    /*
+     * First sample:
+     * Store the initial CPU counters.
+     */
+    if (!engine->hasPreviousCpuStat)
+    {
+        engine->previousCpuStat = *current;
+        engine->hasPreviousCpuStat = true;
+
+        return METRICS_INITIALIZING;
+    }
+
+    /*
+     * Calculate CPU usage using successive samples.
+     */
+    if (calculateCpuMetrics(&engine->previousCpuStat, current, metrics) != 0)
+    {
+        /*
+         * Refresh the baseline to recover from
+         * counter resets or inconsistent samples.
+         */
+        engine->previousCpuStat = *current;
+
+        return METRICS_ERROR;
+    }
+
+    /*
+     * Update the previous sample.
+     */
+    engine->previousCpuStat = *current;
+    metrics->valid = true;
+
+    return METRICS_SUCCESS;
 }

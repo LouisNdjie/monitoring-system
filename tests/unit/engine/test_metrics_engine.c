@@ -6,37 +6,44 @@
 
 int main(void)
 {
-    CpuStat previous = {
+    MetricsEngine engine;
+    CpuMetrics metrics;
+    CpuStat stats;
+
+    metricsEngineInit(&engine);
+
+    /* First sample */
+    stats = (CpuStat) {
         .user = 1000,
         .nice = 100,
         .system = 500,
         .idle = 3000,
         .iowait = 100,
         .irq = 50,
-        .softirq = 50,
-        .steal = 0,
-        .guest = 0,
-        .guest_nice = 0
+        .softirq = 50
     };
 
-    CpuStat current = {
+    MetricsStatus status =
+        metricsEngineUpdateCpu(&engine, &stats, &metrics);
+
+    printf("First sample: %d\n", status);
+
+    /* Second sample */
+    stats = (CpuStat) {
         .user = 1200,
         .nice = 100,
         .system = 600,
         .idle = 3300,
         .iowait = 100,
         .irq = 50,
-        .softirq = 50,
-        .steal = 0,
-        .guest = 0,
-        .guest_nice = 0
+        .softirq = 50
     };
 
-    CpuMetrics metrics;
+    status = metricsEngineUpdateCpu(&engine, &stats, &metrics);
 
-    if (calculateCpuMetrics(&previous, &current, &metrics) != 0)
+    if (status != METRICS_SUCCESS)
     {
-        perror("CPU metrics calculation failed");
+        fprintf(stderr, "CPU metrics calculation failed.\n");
         return EXIT_FAILURE;
     }
 
