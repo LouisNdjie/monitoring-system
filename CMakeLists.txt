@@ -223,13 +223,20 @@ endif()
 # 10. TEST CONFIGURATION
 # ============================================================
 
-#if(MONITORING_SYSTEM_BUILD_TESTS)
+if(MONITORING_SYSTEM_BUILD_TESTS)
 
-#    include(CTest)
+   include(CTest)
 
-#    enable_testing()
+   enable_testing()
 
-#endif()
+# Déclaration de notre test unitaire réseau 
+add_executable(test_network tests/unit/collectors/test_network.c)
+target_link_libraries(test_network PRIVATE monitoring_system_core cmocka) 
+add_test(NAME test_network COMMAND test_network)
+
+endif()
+
+
 
 if(BUILD_TESTING)
 
