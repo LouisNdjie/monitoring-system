@@ -9,7 +9,7 @@
 
 
 static void test_getSystemName(void** state) {
-    (void) state: //unused variable
+    (void) state; //unused variable
 
     char* systemName = getSystemName();
     assert_non_null(systemName);
