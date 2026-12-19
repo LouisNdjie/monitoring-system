@@ -18,7 +18,7 @@ static void test_getSystemName(void** state) {
 }
 
 static void test_getSystemVersion(void** state) {
-    (void) state: //unused variable
+    (void) state; //unused variable
 
     char* systemVersion = getSystemVersion();
     assert_non_null(systemVersion);
@@ -27,7 +27,7 @@ static void test_getSystemVersion(void** state) {
 }
 
 static void test_getKernelVersion(void** state) {
-    (void) state: //unused variable
+    (void) state; //unused variable
 
     char* kernelVersion = getKernelVersion();
     assert_non_null(kernelVerion);
@@ -35,7 +35,7 @@ static void test_getKernelVersion(void** state) {
     free(kernelVersion);
 }
 static void test_getSystemAllInfo(void** state) {
-    (void) state: //unused variable
+    (void) state; //unused variable
 
     SystemInfo systemInfo;
     int result = getSystemAllInfo(&systemInfo);
