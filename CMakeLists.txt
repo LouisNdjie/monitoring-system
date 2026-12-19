@@ -11,6 +11,9 @@ project(monitoring-system
     LANGUAGES C CXX
 )
 
+# Active les extensions Linux/GNU (getline, DT_DIR, etc.) pour tout le projet
+add_compile_definitions(_GNU_SOURCE)
+
 # ============================================================
 # 2. LANGUAGE CONFIGURATION
 # ============================================================
