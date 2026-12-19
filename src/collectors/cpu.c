@@ -302,3 +302,28 @@ int getCpuConstant(CpuStat* cpuStat){
     fclose(cpuFileInfo);
     return 0; //Return success
 }
+
+// Implementation for getting all CPU information
+
+int getCpuAllInfo(CpuInfo* cpuInfo){
+
+    cpuInfo->name = getCpuName();
+    cpuInfo->cores = getCpuCores();
+    cpuInfo->threads = getCpuThreads();
+    cpuInfo->baseFrequency = getCpuBaseFrequency();
+    cpuInfo->virtualizationSupported = isVirtualizationSupported();
+    cpuInfo->cacheLevel = levelOfCache();
+    cpuInfo->cacheMemory = memoryOfCache();
+    cpuInfo->processCount = getCpuProcessCount();
+    cpuInfo->socketCount = getCpuSocketCount();
+
+    if(getCpuConstant(&cpuInfo->cpuStat) != 0){
+        return -1; // Return error if getting CPU constant usage statistics fails
+    }
+
+    if(cpuInfo == NULL){
+        return -1; // Return error if cpuInfo is NULL
+    }
+
+    return 0; // Return success
+}

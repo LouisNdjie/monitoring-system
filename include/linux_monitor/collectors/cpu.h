@@ -21,6 +21,21 @@ typedef struct CpuStat
 
 } CpuStat;
 
+typedef struct CpuInfo 
+{
+    char* name;
+    unsigned int cores;
+    unsigned int threads;
+    float baseFrequency;
+    bool virtualizationSupported;
+    unsigned int cacheLevel;
+    float cacheMemory;
+    unsigned int processCount;
+    unsigned int socketCount;
+    CpuStat cpuStat;
+
+} CpuInfo;
+
 
 // CPU informations
 char* getCpuName();
@@ -37,4 +52,6 @@ unsigned int getCpuSocketCount();
 // CPU usage
 int  getCpuConstant(CpuStat* cpuStat);
 
+
+int getCpuAllInfo(CpuInfo* cpuInfo); //Get all CPU informations
 #endif // LINUX_MONITOR_COLLECTORS_CPU_H

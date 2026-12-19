@@ -229,11 +229,19 @@ if(MONITORING_SYSTEM_BUILD_TESTS)
 
    enable_testing()
 
-# Déclaration de notre test unitaire réseau 
-add_executable(test_network tests/unit/collectors/test_network.c)
-target_link_libraries(test_network PRIVATE monitoring_system_core cmocka) 
-add_test(NAME test_network COMMAND test_network)
+   find_package(cmocka REQUIRED)
 
+function(add_unit_test name_test source_path)
+    add_executable(${name_test} ${source_path})
+
+    target_link_libraries(${name_test} PRIVATE monitoring_system_core cmocka::cmocka)
+    add_test(NAME ${name_test} COMMAND ${name_test})
+endfunction()
+
+
+# Déclaration de notre test unitaire réseau 
+add_unit_test(test_network tests/unit/collectors/test_network.c)
+add_unit_test(test_cpu tests/unit/collectors/test_cpu.c)
 endif()
 
 
