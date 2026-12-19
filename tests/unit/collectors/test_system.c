@@ -30,7 +30,7 @@ static void test_getKernelVersion(void** state) {
     (void) state; //unused variable
 
     char* kernelVersion = getKernelVersion();
-    assert_non_null(kernelVerion);
+    assert_non_null(kernelVersion);
     printf("Kernel Version : %s\n", kernelVersion);
     free(kernelVersion);
 }
@@ -41,7 +41,7 @@ static void test_getSystemAllInfo(void** state) {
     int result = getSystemAllInfo(&systemInfo);
     assert_int_equal(result, 0)
     printf("Sytem Info -Name: %s, -Version: %s, -KernelVersion: %s", systemInfo.systenName, systemInfo.systemVersion, systemInfo.kernelVersion);
-    free(systemInfo.systenName);
+    free(systemInfo.systemName);
     free(systemInfo.systemVersion);
     free(systemInfo.kernelVersion);
 }
