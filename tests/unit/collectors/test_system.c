@@ -40,7 +40,7 @@ static void test_getSystemAllInfo(void** state) {
     SystemInfo systemInfo;
     int result = getSystemAllInfo(&systemInfo);
     assert_int_equal(result, 0);
-    printf("Sytem Info -Name: %s, -Version: %s, -KernelVersion: %s", systemInfo.systenName, systemInfo.systemVersion, systemInfo.kernelVersion);
+    printf("Sytem Info -Name: %s, -Version: %s, -KernelVersion: %s", systemInfo.systemName, systemInfo.systemVersion, systemInfo.kernelVersion);
     free(systemInfo.systemName);
     free(systemInfo.systemVersion);
     free(systemInfo.kernelVersion);
