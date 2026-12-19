@@ -37,10 +37,10 @@ option(MONITORING_SYSTEM_BUILD_GUI
     OFF
 )
 
-#option(MONITORING_SYSTEM_BUILD_TESTS
-#    "Build unit and integration tests"
-#    ON
-#)
+option(MONITORING_SYSTEM_BUILD_TESTS
+    "Build unit and integration tests"
+    ON
+)
 
 include(CTest)
 
@@ -245,6 +245,7 @@ endfunction()
 # Déclaration de notre test unitaire réseau 
 add_unit_test(test_network tests/unit/collectors/test_network.c)
 add_unit_test(test_cpu tests/unit/collectors/test_cpu.c)
+add_unit_test(test_system tests/unit/collectors/test_system.c)
 endif()
 
 

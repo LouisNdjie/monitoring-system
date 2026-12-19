@@ -109,3 +109,18 @@ char* getKernelVersion()
     return kernelVersion;
 
 }
+
+// Implementation for getting all system information
+int getSystemAllInfo(SystemInfo* systemInfo){
+    systemInfo->systemName = getSystemName();
+    systemInfo->systemVersion = getSystemVersion();
+    systemInfo->kernelVersion = getKernelVersion();
+
+    if(systemInfo->systemName == NULL || systemInfo->systemVersion == NULL || systemInfo->kernelVersion == NULL)
+    {
+        fprintf(stderr, "Failed to retrieve all system information\n");
+        return -1;
+    }
+
+    return 0; //Return success
+}
