@@ -246,6 +246,7 @@ endfunction()
 add_unit_test(test_network tests/unit/collectors/test_network.c)
 add_unit_test(test_cpu tests/unit/collectors/test_cpu.c)
 add_unit_test(test_system tests/unit/collectors/test_system.c)
+add_unit_test(test_disk tests/unit/collectors/test_disk.c)
 endif()
 
 

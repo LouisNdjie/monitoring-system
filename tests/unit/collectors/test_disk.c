@@ -1,29 +1,28 @@
 #include <stdio.h>
 #include <assert.h>
+#include<cmocka.h>
 #include "../../../include/linux_monitor/collectors/disk.h"
+
+static void test_get_disk_info(void** state) {
+    (void) state; //unused variable
+
+    disk_info_t info;
+    int result = get_disk_info("/", &info);
+    assert_int_equal(result, 0);
+    assert_true(info.total_bytes > 0);
+    assert_true(info.used_bytes > 0);
+    assert_true(info.available_bytes > 0);
+    assert_true(info.usage_percent >= 0.0f && info.usage_percent <= 100.0f);
+
+    printf("Disk Info - Total Bytes: %lu, Used Bytes: %lu, Available Bytes: %lu, Usage Percent: %.2f%%\n",
+           info.total_bytes, info.used_bytes, info.available_bytes, info.usage_percent);
+}
 
 int main(void)
 {
-    disk_info_t info;
+    const struct CMUnitTest tests[] = {
+        cmocka_unit_test(test_get_disk_info)
+    };
 
-    int result = get_disk_info("/", &info);
-
-    assert(result == 0);
-    assert(info.total_bytes > 0);
-    assert(info.used_bytes > 0);
-    assert(info.available_bytes > 0);
-
-    printf("=== TEST DU MODULE DISQUE ===\n");
-    printf("Capacité totale : %lu octets\n",
-           (unsigned long)info.total_bytes);
-    printf("Espace utilisé : %lu octets\n",
-           (unsigned long)info.used_bytes);
-    printf("Espace disponible : %lu octets\n",
-           (unsigned long)info.available_bytes);
-    printf("Taux d'utilisation : %.2f %%\n",
-           info.usage_percent);
-
-    printf("Test réussi !\n");
-
-    return 0;
+    return cmocka_run_group_tests(tests, NULL, NULL);
 }

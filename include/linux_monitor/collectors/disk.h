@@ -1,5 +1,5 @@
-#ifndef LINUX_MONITOR_DISK_H
-#define LINUX_MONITOR_DISK_H
+#ifndef LINUX_MONITOR_COLLECTORS_DISK_H
+#define LINUX_MONITOR_COLLECTORS_DISK_H
 
 #include <stdint.h>
 #include <stdbool.h>
