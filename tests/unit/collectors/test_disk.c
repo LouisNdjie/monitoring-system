@@ -28,25 +28,32 @@ static void test_get_disk_count(void** state) {
     assert_true(count > 0);
     printf("Disk Count: %u\n", count);
 }
-
-static void test_get_disk_info_by_index(void** state) {
-    (void) state; //unused variable
+static void test_get_disk_info_by_index(void **state) {
+    (void) state; // unused
 
     unsigned int count = get_disk_count();
-    if (count == 0) {
-        fail();
+    assert_true(count > 0);
+
+    for (unsigned int i = 0; i < count; i++) {
+        disk_info_t info;
+        int result = get_disk_info_by_index(i, &info);
+        assert_int_equal(result, 0);
+
+        // Cohérence : used + available ne peut pas dépasser total
+        assert_true(info.used_bytes + info.available_bytes <= info.total_bytes);
+        assert_true(info.usage_percent >= 0.0f && info.usage_percent <= 100.0f);
+
+        printf("Disk %u - Total: %lu, Used: %lu, Available: %lu, Usage: %.2f%%\n",
+               i, (unsigned long) info.total_bytes, (unsigned long) info.used_bytes,
+               (unsigned long) info.available_bytes, info.usage_percent);
     }
 
-    disk_info_t info;
-    int result = get_disk_info_by_index(0, &info);
-    assert_int_equal(result, 0);
-    assert_true(info.total_bytes > 0);
-    assert_true(info.used_bytes > 0);
-    assert_true(info.available_bytes > 0);
-    assert_true(info.usage_percent >= 0.0f && info.usage_percent <= 100.0f);
+    // Un index hors limites doit échouer proprement
+    disk_info_t dummy;
+    assert_int_equal(get_disk_info_by_index(count, &dummy), -1);
 
-    printf("Disk Info (Index 0) - Total Bytes: %lu, Used Bytes: %lu, Available Bytes: %lu, Usage Percent: %.2f%%\n",
-           info.total_bytes, info.used_bytes, info.available_bytes, info.usage_percent);
+    // Un pointeur NULL doit être refusé
+    assert_int_equal(get_disk_info_by_index(0, NULL), -1);
 }
 
 int main(void)
