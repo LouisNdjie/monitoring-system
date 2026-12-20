@@ -1,4 +1,4 @@
-#include "linux_monitor/collectors/network.h"
+#include "../../include/linux_monitor/collectors/network.h"
 
 #include <stdio.h>
 #include <stdlib.h>

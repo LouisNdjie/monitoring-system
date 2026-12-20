@@ -1,9 +1,10 @@
+#include <stdio.h>
 #include <stdarg.h>
 #include <stddef.h>
 #include <setjmp.h>
 #include <cmocka.h>
 
-#include "linux_monitor/collectors/network.h"
+#include "../../../include/linux_monitor/collectors/network.h"
 
 static void test_collect_network_metrics_invalid_params(void **state) {
     (void) state;
@@ -28,7 +29,15 @@ static void test_collect_network_metrics_success(void **state) {
 
     assert_int_equal(result, 0);          
     assert_true(count > 0);               
-    assert_non_null(metrics[0].interface_name); 
+    assert_non_null(metrics[0].interface_name);
+
+    printf("Collected %zu network interfaces:\n", count);
+    for (size_t i = 0; i < count; i++) {
+        printf("Interface: %s, RX Bytes: %" PRIu64 ", TX Bytes: %" PRIu64 "\n",
+               metrics[i].interface_name,
+               metrics[i].rx_bytes,
+               metrics[i].tx_bytes);
+    }
 }
 
 int main(void) {

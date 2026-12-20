@@ -24,5 +24,7 @@ typedef struct {
 } NetworkMetrics;
 
 int collect_network_metrics(NetworkMetrics *metrics, size_t max_interfaces, size_t *count);
+//char *get_network_interface_name();
+//char *get_network_interface_ip(const char *interface_name);
 
 #endif
