@@ -13,4 +13,7 @@ typedef struct disk_info {
 
 int get_disk_info(const char *path, disk_info_t *info);
 
+unsigned int get_disk_count();
+int get_disk_info_by_index(unsigned int index, disk_info_t *info);
+
 #endif
