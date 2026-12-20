@@ -1,5 +1,8 @@
 #include <stdio.h>
-#include <assert.h>
+#include <stdlib.h>
+#include <stdarg.h>
+#include <stddef.h>
+#include <setjmp.h>
 #include<cmocka.h>
 #include "../../../include/linux_monitor/collectors/disk.h"
 
