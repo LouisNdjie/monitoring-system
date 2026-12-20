@@ -4,6 +4,7 @@
 #include <stdint.h>
 #include <string.h>
 #include <dirent.h>
+#include <stdlib.h>
 
 #include <sys/statvfs.h>
 
