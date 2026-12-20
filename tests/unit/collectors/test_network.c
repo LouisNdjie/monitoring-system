@@ -2,6 +2,7 @@
 #include <stdarg.h>
 #include <stddef.h>
 #include <setjmp.h>
+#include <inttypes.h>
 #include <cmocka.h>
 
 #include "../../../include/linux_monitor/collectors/network.h"
