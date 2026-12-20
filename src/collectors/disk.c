@@ -85,10 +85,16 @@ int get_disk_info_by_index(unsigned int index, disk_info_t *info){
         if (strncmp(n, "zram", 4) == 0) continue;  // swap compressé
 
         if (count == index) {
-            char path[256];
-            snprintf(path, sizeof(path), "/dev/%s", n);
+            char* path = malloc(strlen("/dev/") + strlen(n) + 1);
+            if (path == NULL) {
+                closedir(dir);
+                return -1;
+            }
+            snprintf(path, strlen("/dev/") + strlen(n) + 1, "/dev/%s", n);
             closedir(dir);
-            return get_disk_info(path, info);
+            int result = get_disk_info(path, info);
+            free(path);
+            return result;
         }
         count++;
     }
