@@ -5,6 +5,7 @@
 #include <string.h>
 #include <dirent.h>
 #include <stdlib.h>
+#include <unistd.h>
 
 #include <sys/statvfs.h>
 
@@ -40,27 +41,53 @@ int get_disk_info(const char *path, disk_info_t *info)
 }
 
 // Implementation of get_disk_count and get_disk_info_by_index functions
-unsigned int get_disk_count() {
-    DIR *dir = opendir("/sys/block");
-    if (dir == NULL) {
+
+static long read_long(const char *path) {
+    FILE *f = fopen(path, "r");
+    if (f == NULL) return -1;
+
+    long v = -1;
+    if (fscanf(f, "%ld", &v) != 1) v = -1;
+    fclose(f);
+    return v;
+}
+
+static int is_real_disk(const struct dirent *entry) {
+    const char *n = entry->d_name;
+    if (n[0] == '.') return 0;                  // . et ..
+    if (strncmp(n, "loop", 4) == 0) return 0;   // périphériques loop (snaps)
+    if (strncmp(n, "ram", 3) == 0) return 0;    // disques RAM
+    if (strncmp(n, "zram", 4) == 0) return 0;   // swap compressé
+    if (strncmp(n, "sr", 2) == 0) return 0;     // lecteurs optiques
+    if (strncmp(n, "fd", 2) == 0) return 0;     // disquettes
+
+    char path[300];
+
+    // Pas de lien "device" => périphérique virtuel (dm, md, nbd...)
+    snprintf(path, sizeof(path), "/sys/block/%s/device", n);
+    if (access(path, F_OK) != 0) return 0;
+
+    // Taille nulle => rien d'utilisable
+    snprintf(path, sizeof(path), "/sys/block/%s/size", n);
+    if (read_long(path) <= 0) return 0;
+
+    return 1;
+}
+
+unsigned int get_disk_count(void) {
+    struct dirent **list = NULL;
+    int n = scandir("/sys/block", &list, is_real_disk, alphasort);
+    if (n < 0) {
         perror("Erreur lors de l'ouverture de /sys/block");
         return 0;
     }
 
-    unsigned int count = 0;
-    struct dirent *entry;
-
-    while ((entry = readdir(dir)) != NULL) {
-        const char *n = entry->d_name;
-        if (n[0] == '.') continue;                 // . et ..
-        if (strncmp(n, "loop", 4) == 0) continue;  // périphériques loop (snaps)
-        if (strncmp(n, "ram", 3) == 0) continue;   // disques RAM
-        if (strncmp(n, "zram", 4) == 0) continue;  // swap compressé
-        count++;
+    for (int i = 0; i < n; i++) {
+        free(list[i]);
     }
+    free(list);
 
-    closedir(dir);
-    return count;
+    return (unsigned int) n;
 }
 
 // Implementation of get_disk_info_by_index function
