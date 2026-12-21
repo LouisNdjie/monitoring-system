@@ -15,5 +15,5 @@ int get_disk_info(const char *path, disk_info_t *info);
 
 unsigned int get_disk_count();
 int get_disk_info_by_index(unsigned int index, disk_info_t *info);
-
+char* get_disk_name_by_index(unsigned int index);
 #endif

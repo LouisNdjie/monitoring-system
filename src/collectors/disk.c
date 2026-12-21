@@ -130,3 +130,33 @@ int get_disk_info_by_index(unsigned int index, disk_info_t *info){
     closedir(dir);
     return -1; // Index out of range
 }
+
+// Implementation of get_disk_name_by_index function
+char* get_disk_name_by_index(unsigned int index){
+    DIR *dir = opendir("/sys/block");
+    if (dir == NULL) {
+        perror("Erreur lors de l'ouverture de /sys/block");
+        return NULL;
+    }
+
+    unsigned int count = 0;
+    struct dirent *entry;
+
+    while ((entry = readdir(dir)) != NULL) {
+        const char *n = entry->d_name;
+        if (n[0] == '.') continue;                 // . et ..
+        if (strncmp(n, "loop", 4) == 0) continue;  // périphériques loop (snaps)
+        if (strncmp(n, "ram", 3) == 0) continue;   // disques RAM
+        if (strncmp(n, "zram", 4) == 0) continue;  // swap compressé
+
+        if (count == index) {
+            char* name = strdup(n);
+            closedir(dir);
+            return name;
+        }
+        count++;
+    }
+
+    closedir(dir);
+    return NULL; // Index out of range
+}

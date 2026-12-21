@@ -56,12 +56,30 @@ static void test_get_disk_info_by_index(void **state) {
     assert_int_equal(get_disk_info_by_index(0, NULL), -1);
 }
 
+static void test_get_disk_name_by_index(void **state) {
+    (void) state; // unused
+
+    unsigned int count = get_disk_count();
+    assert_true(count > 0);
+
+    for (unsigned int i = 0; i < count; i++) {
+        char *name = get_disk_name_by_index(i);
+        assert_non_null(name);
+        printf("Disk %u Name: %s\n", i, name);
+        free(name); // Libération de la mémoire allouée
+    }
+
+    // Un index hors limites doit retourner NULL
+    assert_null(get_disk_name_by_index(count));
+}
+
 int main(void)
 {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_get_disk_info),
         cmocka_unit_test(test_get_disk_count),
-        cmocka_unit_test(test_get_disk_info_by_index)
+        cmocka_unit_test(test_get_disk_info_by_index),
+        cmocka_unit_test(test_get_disk_name_by_index)
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);
