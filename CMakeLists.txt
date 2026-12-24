@@ -237,7 +237,8 @@ if(MONITORING_SYSTEM_BUILD_TESTS)
 function(add_unit_test name_test source_path)
     add_executable(${name_test} ${source_path})
 
-    target_link_libraries(${name_test} PRIVATE monitoring_system_core cmocka::cmocka)
+    target_link_libraries(${name_test} PRIVATE monitoring_system_core ${CMOCKA_LIBRARIES})
+    target_include_directories(${name_test} PRIVATE ${CMOCKA_INCLUDE_DIR})
     add_test(NAME ${name_test} COMMAND ${name_test})
 endfunction()
 
@@ -247,6 +248,7 @@ add_unit_test(test_network tests/unit/collectors/test_network.c)
 add_unit_test(test_cpu tests/unit/collectors/test_cpu.c)
 add_unit_test(test_system tests/unit/collectors/test_system.c)
 add_unit_test(test_disk tests/unit/collectors/test_disk.c)
+add_unit_test(test_memory tests/unit/collectors/test_memory.c)
 endif()
 
 
