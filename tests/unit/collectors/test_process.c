@@ -7,7 +7,7 @@
 #include <cmocka.h>
 #include <unistd.h>
  
-#include "linux_monitor/collectors/process.h"
+#include "../../../include/linux_monitor/collectors/process.h"
  
 static void test_lire_mon_processus(void **state)
 {
