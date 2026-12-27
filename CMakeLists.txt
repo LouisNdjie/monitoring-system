@@ -249,6 +249,7 @@ add_unit_test(test_cpu tests/unit/collectors/test_cpu.c)
 add_unit_test(test_system tests/unit/collectors/test_system.c)
 add_unit_test(test_disk tests/unit/collectors/test_disk.c)
 add_unit_test(test_memory tests/unit/collectors/test_memory.c)
+add_unit_test(test_process tests/unit/collectors/test_process.c)
 endif()
 
 
