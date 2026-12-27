@@ -31,12 +31,17 @@ int getMemoryAllInfo(MemoryInfo* memoryInfo)
     int foundTotal = 0;
     int foundFree = 0;
     int foundAvailable = 0;
+    int foundSwapFree = 0;
+    int foundSwapTotal = 0;
 
     // Initialiser les valeurs
     memoryInfo->total = 0;
     memoryInfo->free = 0;
     memoryInfo->available = 0;
     memoryInfo->used = 0;
+    memoryInfo->swapFree = 0;
+    memoryInfo->swapUsed = 0;
+    memoryInfo->swapTotal = 0;
 
     // Lire le fichier ligne par ligne
     while (getline(&line, &length, memoryFile) != -1)
@@ -74,6 +79,16 @@ int getMemoryAllInfo(MemoryInfo* memoryInfo)
             memoryInfo->available = (uint64_t)value;
             foundAvailable = 1;
         }
+        else if (strncmp(line, "SwapFree:", 9) == 0)
+        {
+            memoryInfo->swapFree = (uint64_t)value;
+            foundSwapFree = 1;
+        }
+        else if (strncmp(line, "SwapTotal:", 10) == 0)
+        {
+            memoryInfo->swapTotal = (uint64_t)value;
+            foundSwapTotal = 1;
+        }
     }
 
     // Libérer les ressources
@@ -81,7 +96,7 @@ int getMemoryAllInfo(MemoryInfo* memoryInfo)
     fclose(memoryFile);
 
     // Vérifier que toutes les informations nécessaires ont été trouvées
-    if (!foundTotal || !foundFree || !foundAvailable)
+    if (!foundTotal || !foundFree || !foundAvailable || !foundSwapFree || !foundSwapTotal)
     {
         return -1;
     }
@@ -93,6 +108,13 @@ int getMemoryAllInfo(MemoryInfo* memoryInfo)
     }
 
     memoryInfo->used = memoryInfo->total - memoryInfo->available;
+    
+    if (memoryInfo->swapFree > memoryInfo->swapTotal)
+    {
+        return -1;
+    }
+    
+    memoryInfo->swapUsed = memoryInfo->swapTotal - memoryInfo->swapFree;
 
     return 0;
 }

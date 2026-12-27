@@ -11,6 +11,10 @@ typedef struct MemoryInfo
     uint64_t free;       // RAM libre en kB
     uint64_t available;  // RAM disponible en kB
     uint64_t used;       // RAM utilisée en kB
+    uint64_t swapFree;   // Swap libre en kB
+    uint64_t swapUsed;   // Swap utilisée en kB
+    uint64_t swapTotal;  // Swap total en kB
+
 
 } MemoryInfo;
 

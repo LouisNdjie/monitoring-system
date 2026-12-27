@@ -23,6 +23,8 @@ static void test_getMemoryAllInfo(void **state)
 
     assert_true(memoryInfo.used ==
                 memoryInfo.total - memoryInfo.available);
+    assert_true(memoryInfo.swapFree <= memoryInfo.swapTotal);
+    assert_true(memoryInfo.swapUsed == memoryInfo.swapTotal - memoryInfo.swapFree);
 }
 
 // Tester le rejet d'un pointeur NULL
