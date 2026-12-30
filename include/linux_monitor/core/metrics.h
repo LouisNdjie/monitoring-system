@@ -17,7 +17,7 @@ typedef struct CpuMetrics {
 typedef struct SystemMetrics {
     
     CpuMetrics cpu;
-    CpuMetrics core[MAX_CPU_CORES];
+    CpuMetrics cores[MAX_CPU_CORES];
     size_t coreCount;
 
 } SystemMetrics;
