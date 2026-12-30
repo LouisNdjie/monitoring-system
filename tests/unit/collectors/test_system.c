@@ -46,13 +46,36 @@ static void test_getSystemAllInfo(void** state) {
     free(systemInfo.kernelVersion);
 }
 
+static void test_getSystemLoad(void** state) {
+    (void) state; //unused variable
+
+    SystemLoad systemLoad;
+    int result = getSystemLoad(&systemLoad);
+    assert_int_equal(result, 0);
+    assert_int_equal(systemLoad.uptime >= 0, 1);
+    assert_int_equal(systemLoad.load1 >= 0, 1);
+    assert_int_equal(systemLoad.load5 >= 0, 1);
+    assert_int_equal(systemLoad.load15 >= 0, 1);
+    printf("System Load - Uptime: %.2f seconds, Load Average (1 min): %.2f, Load Average (5 min): %.2f, Load Average (15 min): %.2f\n",
+           systemLoad.uptime, systemLoad.load1, systemLoad.load5, systemLoad.load15);
+}
+
+static void test_getSystemLoad_null_pointer(void** state) {
+    (void) state; //unused variable
+
+    int result = getSystemLoad(NULL);
+    assert_int_equal(result, -1);
+}
+
 int main(void)
 {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test(test_getSystemName),
         cmocka_unit_test(test_getSystemVersion),
         cmocka_unit_test(test_getKernelVersion),
-        cmocka_unit_test(test_getSystemAllInfo)
+        cmocka_unit_test(test_getSystemAllInfo),
+        cmocka_unit_test(test_getSystemLoad),
+        cmocka_unit_test(test_getSystemLoad_null_pointer)
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);

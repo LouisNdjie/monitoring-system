@@ -124,3 +124,46 @@ int getSystemAllInfo(SystemInfo* systemInfo){
 
     return 0; //Return success
 }
+
+// Implementation for getting system load information 
+int getSystemLoad(SystemLoad* systemLoad) {
+
+    if(systemLoad == NULL) { //Check if the pointer is NULL
+        fprintf(stderr, "Invalid argument: systemLoad is NULL\n");
+        return -1;
+    }
+    
+    FILE* loadavgFile = fopen("/proc/loadavg", "r"); //Open the file /proc/loadavg which contains system load informations in read mode
+
+    if (loadavgFile == NULL) { //Check if the file was opened successfully
+        perror("Failed to open /proc/loadavg");
+        return -1;
+    }
+
+    int result = fscanf(loadavgFile, "%lf %lf %lf %*s %*s", &systemLoad->load1, &systemLoad->load5, &systemLoad->load15);
+    fclose(loadavgFile);
+
+    if (result != 3) { //Check if the values were read successfully
+        fprintf(stderr, "Failed to read system load information\n");
+        return -1;
+    }
+
+    FILE* uptimeFile = fopen("/proc/uptime", "r"); //Open the file /proc/uptime which contains system uptime informations in read mode
+
+    if (uptimeFile == NULL) { //Check if the file was opened successfully
+        perror("Failed to open /proc/uptime");
+        return -1;
+    }
+
+    result = fscanf(uptimeFile, "%lf", &systemLoad->uptime);
+    fclose(uptimeFile);
+
+    if (result != 1) { //Check if the value was read successfully
+        fprintf(stderr, "Failed to read system uptime information\n");
+        return -1;
+    }
+
+
+
+    return 0; //Return success
+}
