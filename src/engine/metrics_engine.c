@@ -110,3 +110,24 @@ MetricsStatus metricsEngineUpdateCpu(MetricsEngine *engine, const CpuStat *curre
 
     return METRICS_SUCCESS;
 }
+// Implementation of metricsEngineUpdateCores
+MetricsStatus metricsEngineUpdateCores(MetricsEngine *engine, const CpuStat *current, size_t count, CpuMetrics *metrics)
+{
+    if (engine == NULL || current == NULL || metrics == NULL || count == 0 || count > MAX_CPU_CORES)
+        return METRICS_ERROR;
+
+    /* Faux au premier appel, puisque previousCoreCount vaut 0. */
+    bool comparable = (count == engine->previousCoreCount);
+
+    for (size_t i = 0; i < count; i++)
+    {
+        metrics[i].usagePercent = 0.0;
+        metrics[i].valid = comparable
+            && calculateCpuMetrics(&engine->previousCoreStats[i], &current[i], &metrics[i]) == 0;
+    }
+
+    memcpy(engine->previousCoreStats, current, count * sizeof *current);
+    engine->previousCoreCount = count;
+
+    return comparable ? METRICS_SUCCESS : METRICS_INITIALIZING;
+}

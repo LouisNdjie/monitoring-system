@@ -98,6 +98,52 @@ static void test_engine_update(void **state) {
     assert_float_equal(metrics.usagePercent, 50.0, 0.01);
 }
 
+static void test_engine_update_cores(void **state) {
+    (void) state;
+    CpuStat first[2]  = { { .user = 100, .idle = 500 }, { .user = 100, .idle = 500 } };
+    CpuStat second[2] = { { .user = 175, .idle = 525 }, { .user = 125, .idle = 575 } };
+    MetricsEngine engine;
+    CpuMetrics metrics[2];
+
+    metricsEngineInit(&engine);
+
+    assert_int_equal(metricsEngineUpdateCores(&engine, first, 2, metrics), METRICS_INITIALIZING);
+    assert_false(metrics[0].valid);
+    assert_false(metrics[1].valid);
+
+    assert_int_equal(metricsEngineUpdateCores(&engine, second, 2, metrics), METRICS_SUCCESS);
+    assert_true(metrics[0].valid);
+    assert_true(metrics[1].valid);
+    assert_float_equal(metrics[0].usagePercent, 75.0, 0.01);
+    assert_float_equal(metrics[1].usagePercent, 25.0, 0.01);
+
+    /* Le coeur 0 ne bouge pas, le coeur 1 avance. */
+    CpuStat third[2] = { second[0], { .user = 175, .idle = 625 } };
+    assert_int_equal(metricsEngineUpdateCores(&engine, third, 2, metrics), METRICS_SUCCESS);
+    assert_false(metrics[0].valid);
+    assert_true(metrics[1].valid);
+    assert_float_equal(metrics[1].usagePercent, 50.0, 0.01);
+
+    /* Le nombre de coeurs change : on repart de zéro. */
+    assert_int_equal(metricsEngineUpdateCores(&engine, third, 1, metrics), METRICS_INITIALIZING);
+    assert_false(metrics[0].valid);
+}
+
+static void test_engine_update_cores_invalid(void **state) {
+    (void) state;
+    CpuStat stats[1] = { { .user = 100, .idle = 500 } };
+    MetricsEngine engine;
+    CpuMetrics metrics[1];
+
+    metricsEngineInit(&engine);
+
+    assert_int_equal(metricsEngineUpdateCores(NULL, stats, 1, metrics), METRICS_ERROR);
+    assert_int_equal(metricsEngineUpdateCores(&engine, NULL, 1, metrics), METRICS_ERROR);
+    assert_int_equal(metricsEngineUpdateCores(&engine, stats, 1, NULL), METRICS_ERROR);
+    assert_int_equal(metricsEngineUpdateCores(&engine, stats, 0, metrics), METRICS_ERROR);
+    assert_int_equal(metricsEngineUpdateCores(&engine, stats, MAX_CPU_CORES + 1, metrics), METRICS_ERROR);
+}
+
 int main(void)
 {
     const struct CMUnitTest tests[] = {
@@ -105,7 +151,9 @@ int main(void)
         cmocka_unit_test(test_calculateCpuMetrics_invalidArguments),
         cmocka_unit_test(test_calculateCpuMetrics_invalidRange),
         cmocka_unit_test(test_calculateCpuMetrics_zeroTotal),
-        cmocka_unit_test(test_engine_update)
+        cmocka_unit_test(test_engine_update),
+        cmocka_unit_test(test_engine_update_cores),
+        cmocka_unit_test(test_engine_update_cores_invalid)
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);

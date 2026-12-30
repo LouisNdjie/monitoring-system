@@ -487,52 +487,52 @@ Development will progress through clearly defined stages.
 - [ ] **Phase 3 — Metrics engine**
 
   - [x] Implement CPU utilization calculations.
-  - [] Implement per-core utilization.
-  - [] Implement process CPU utilization.
-  - [] Introduce shared metrics and synchronization.
+  - [x] Implement per-core utilization.
+  - [ ] Implement process CPU utilization.
+  - [ ] Introduce shared metrics and synchronization.
 
 - [ ] **Phase 4 — Daemon**
 
-  - [] Implement daemon initialization.
-  - [] Implement periodic collection.
-  - [] Integrate the metrics engine.
-  - [] Implement controlled shutdown.
+  - [ ] Implement daemon initialization.
+  - [ ] Implement periodic collection.
+  - [ ] Integrate the metrics engine.
+  - [ ] Implement controlled shutdown.
 
 - [ ] **Phase 5 — IPC communication**
 
-  - [] Implement Unix Domain Sockets.
-  - [] Define the communication protocol.
-  - [] Implement client connection management.
-  - [] Support multiple simultaneous clients.
+  - [ ] Implement Unix Domain Sockets.
+  - [ ] Define the communication protocol.
+  - [ ] Implement client connection management.
+  - [ ] Support multiple simultaneous clients.
 
 - [ ] **Phase 6 — Security and process management**
 
-  - [] Implement client identification.
-  - [] Implement authorization mechanisms.
-  - [] Implement controlled process termination.
-  - [] Validate permissions and administrative operations.
+  - [ ] Implement client identification.
+  - [ ] Implement authorization mechanisms.
+  - [ ] Implement controlled process termination.
+  - [ ] Validate permissions and administrative operations.
 
 - [ ] **Phase 7 — CLI**
 
-  - [] Implement daemon communication.
-  - [] Display system metrics.
-  - [] Display process information.
-  - [] Provide authorized process management commands.
+  - [ ] Implement daemon communication.
+  - [ ] Display system metrics.
+  - [ ] Display process information.
+  - [ ] Provide authorized process management commands.
 
 - [ ] **Phase 8 — GUI**
 
-  - [] Integrate SDL3.
-  - [] Integrate Dear ImGui.
-  - [] Implement the monitoring dashboard.
-  - [] Display system and process information.
-  - [] Integrate process administration controls.
+  - [ ] Integrate SDL3.
+  - [ ] Integrate Dear ImGui.
+  - [ ] Implement the monitoring dashboard.
+  - [ ] Display system and process information.
+  - [ ] Integrate process administration controls.
 
 - [ ] **Phase 9 — Extended monitoring**
 
-  - [] Add disk monitoring.
-  - [] Add network monitoring.
-  - [] Add temperature monitoring.
-  - [] Improve performance and reliability.
+  - [ ] Add disk monitoring.
+  - [ ] Add network monitoring.
+  - [ ] Add temperature monitoring.
+  - [ ] Improve performance and reliability.
 
 ---
 

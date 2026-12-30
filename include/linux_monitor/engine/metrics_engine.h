@@ -2,13 +2,17 @@
 #define LINUX_MONITOR_ENGINE_METRICS_ENGINE_H
 
 #include <stdbool.h>
+#include <stddef.h>
 
 #include "../core/metrics.h"
 #include "../collectors/cpu.h"
 
+#define MAX_CPU_CORES 256
 
 typedef struct MetricsEngine {
     CpuStat previousCpuStat;
+    CpuStat previousCoreStats[MAX_CPU_CORES];
+    size_t previousCoreCount;
     bool hasPreviousCpuStat;
 }MetricsEngine;
 
@@ -17,6 +21,11 @@ typedef enum MetricsStatus{
     METRICS_INITIALIZING = 1,
     METRICS_ERROR = -1
 }MetricsStatus;
+
+/*
+* Initializes the calcule of CPU metrics per cores
+*/
+MetricsStatus metricsEngineUpdateCores(MetricsEngine *engine, const CpuStat *current, size_t count, CpuMetrics *metrics);
 
 /*
  * Initializes the Metrics Engine.
