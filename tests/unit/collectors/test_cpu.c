@@ -136,7 +136,7 @@ int main(void)
         cmocka_unit_test(test_getCpuSocketCount),
         cmocka_unit_test(test_getCpuConstant),
         cmocka_unit_test(test_getCpuAllInfo),
-        cmokcka_unit_test(test_getCpuCoreStats),
+        cmocka_unit_test(test_getCpuCoreStats),
         cmocka_unit_test(test_getCpuCoreStats_invalid)
     };
 
