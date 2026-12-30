@@ -33,7 +33,7 @@ int calculateCpuMetrics(const CpuStat *previous, const CpuStat *current, CpuMetr
  * Indicates whether the Metrics Engine has valid initial samples.
  */
 
-bool metricsEngineIsReady();
+bool metricsEngineIsReady(const MetricsEngine *engine);
 
 MetricsStatus metricsEngineUpdateCpu(MetricsEngine *engine, const CpuStat *current, CpuMetrics *metrics);
 

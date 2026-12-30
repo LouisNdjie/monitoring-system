@@ -31,9 +31,8 @@ void metricsEngineInit(MetricsEngine *engine) {
 
 }
 
-bool metricsEngineIsReady() {
-    // For this example, we assume the engine is always ready after initialization.
-    return true;
+bool metricsEngineIsReady(const MetricsEngine *engine) {   
+    return engine != NULL && engine->hasPreviousCpuStat;
 }
 
 // Calculates CPU metrics using two successive CPU samples.
