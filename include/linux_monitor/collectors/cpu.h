@@ -3,6 +3,7 @@
 
 #include <stdbool.h>    // bool
 #include <stdint.h>     // uint64_t
+#include <stddef.h>     // size_t
 
 // CPU collector declarations
 
@@ -51,6 +52,7 @@ unsigned int getCpuSocketCount();
 
 // CPU usage
 int  getCpuConstant(CpuStat* cpuStat);
+int getCpuCoreStats(CpuStat* cpuStats, size_t maxCores, size_t* count); //Get CPU usage statistics for each core
 
 
 int getCpuAllInfo(CpuInfo* cpuInfo); //Get all CPU informations

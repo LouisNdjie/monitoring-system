@@ -7,6 +7,7 @@
 #include <errno.h>      // errno
 #include <unistd.h>     // sysconf
 #include <ctype.h>      // isdigit
+#include <inttypes.h>    // PRIu64
 #include <dirent.h>     // opendir, readdir, closedir
 #include <limits.h>     // limites des types
 
@@ -326,4 +327,63 @@ int getCpuAllInfo(CpuInfo* cpuInfo){
     }
 
     return 0; // Return success
+}
+
+// Implementation for getting CPU usage statistics for each core
+// Statistiques CPU de chaque coeur
+int getCpuCoreStats(CpuStat* stats, size_t maxCores, size_t* count)
+{
+    if (stats == NULL || count == NULL || maxCores == 0)
+    {
+        return -1;
+    }
+
+    *count = 0;
+
+    FILE* statFile = fopen("/proc/stat", "r");
+    if (statFile == NULL)
+    {
+        perror("Failed to open /proc/stat");
+        return -1;
+    }
+
+    char* line = NULL;
+    size_t length = 0;
+    size_t coreCount = 0;
+    int status = 0;
+
+    while (coreCount < maxCores && getline(&line, &length, statFile) != -1)
+    {
+        // Seules les lignes "cpuN" concernent un coeur
+        if (strncmp(line, "cpu", 3) != 0 || !isdigit((unsigned char)line[3]))
+        {
+            continue;
+        }
+
+        CpuStat core = {0};
+        int fields = sscanf(line,
+            "cpu%*u %" SCNu64 " %" SCNu64 " %" SCNu64 " %" SCNu64 " %" SCNu64
+            " %" SCNu64 " %" SCNu64 " %" SCNu64 " %" SCNu64 " %" SCNu64,
+            &core.user, &core.nice, &core.system, &core.idle, &core.iowait,
+            &core.irq, &core.softirq, &core.steal, &core.guest, &core.guest_nice);
+
+        if (fields < 8)
+        {
+            status = -1;
+            break;
+        }
+
+        stats[coreCount++] = core;
+    }
+
+    free(line);
+    fclose(statFile);
+
+    if (status != 0 || coreCount == 0)
+    {
+        return -1;
+    }
+
+    *count = coreCount;
+    return 0;
 }

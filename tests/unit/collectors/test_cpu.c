@@ -99,6 +99,29 @@ static void test_getCpuAllInfo(void **state) {
     free(cpuInfo.name); // Free the allocated memory for CPU name
 }
 
+
+static void test_getCpuCoreStats(void **state) {
+    (void) state;
+    CpuStat stats[256];
+    size_t count = 0;
+
+    assert_int_equal(getCpuCoreStats(stats, 256, &count), 0);
+    assert_true(count > 0 && count <= 256);
+
+    // Avec une seule case, un seul coeur doit être lu
+    assert_int_equal(getCpuCoreStats(stats, 1, &count), 0);
+    assert_int_equal(count, 1);
+}
+
+static void test_getCpuCoreStats_invalid(void **state) {
+    (void) state;
+    CpuStat stats[1];
+    size_t count = 0;
+
+    assert_int_equal(getCpuCoreStats(NULL, 1, &count), -1);
+    assert_int_equal(getCpuCoreStats(stats, 1, NULL), -1);
+    assert_int_equal(getCpuCoreStats(stats, 0, &count), -1);
+}
 int main(void)
 {
    const struct CMUnitTest tests[] = {
@@ -112,7 +135,9 @@ int main(void)
         cmocka_unit_test(test_getCpuProcessCount),
         cmocka_unit_test(test_getCpuSocketCount),
         cmocka_unit_test(test_getCpuConstant),
-        cmocka_unit_test(test_getCpuAllInfo)
+        cmocka_unit_test(test_getCpuAllInfo),
+        cmokcka_unit_test(test_getCpuCoreStats),
+        cmocka_unit_test(test_getCpuCoreStats_invalid)
     };
 
     return cmocka_run_group_tests(tests, NULL, NULL);
