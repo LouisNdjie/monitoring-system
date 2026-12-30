@@ -100,19 +100,28 @@ int process_read(int pid, process_info_t *p)
 void process_calculer_cpu(const process_info_t avant[], int n_avant,
     process_info_t apres[], int n_apres, double secondes)
 {
+    if (apres == NULL)
+        return;
+
     double ticks = (double)sysconf(_SC_CLK_TCK);
- 
+
     for (int i = 0; i < n_apres; i++) {
         apres[i].cpu_pourcent = 0;
+        if (avant == NULL || secondes <= 0 || ticks <= 0)
+            continue;
+
         for (int j = 0; j < n_avant; j++) {
-            // même PID et même lancement = même processus 
+            // même PID et même lancement = même processus
             if (avant[j].pid != apres[i].pid ||
                 avant[j].starttime != apres[i].starttime)
                 continue;
-            unsigned long long delta = (apres[i].utime + apres[i].stime)
-                    - (avant[j].utime + avant[j].stime);
-            if (secondes > 0)
-                apres[i].cpu_pourcent = 100.0 * (double)delta / ticks / secondes;
+
+            unsigned long long t_avant = avant[j].utime + avant[j].stime;
+            unsigned long long t_apres = apres[i].utime + apres[i].stime;
+            // évite le débordement si les compteurs reculent
+            if (t_apres >= t_avant)
+                apres[i].cpu_pourcent =
+                    100.0 * (double)(t_apres - t_avant) / ticks / secondes;
             break;
         }
     }

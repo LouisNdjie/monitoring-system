@@ -488,7 +488,7 @@ Development will progress through clearly defined stages.
 
   - [x] Implement CPU utilization calculations.
   - [x] Implement per-core utilization.
-  - [ ] Implement process CPU utilization.
+  - [x] Implement process CPU utilization.
   - [ ] Introduce shared metrics and synchronization.
 
 - [ ] **Phase 4 — Daemon**
