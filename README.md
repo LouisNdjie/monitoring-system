@@ -477,7 +477,7 @@ Development will progress through clearly defined stages.
   - Define public interfaces and module boundaries.
   - Establish the testing infrastructure.
 
-- [ ] **Phase 2 — System collectors**
+- [x] **Phase 2 — System collectors**
 
   - Implement CPU collection.
   - Implement memory and swap collection.
