@@ -472,67 +472,67 @@ Development will progress through clearly defined stages.
 
 - [x] **Phase 1 — Project foundation**
 
-  - Establish the project structure.
-  - Configure CMake.
-  - Define public interfaces and module boundaries.
-  - Establish the testing infrastructure.
+  - [x] Establish the project structure.
+  - [x] Configure CMake.
+  - [x] Define public interfaces and module boundaries.
+  - [x] Establish the testing infrastructure.
 
 - [x] **Phase 2 — System collectors**
 
-  - Implement CPU collection.
-  - Implement memory and swap collection.
-  - Implement process information collection.
-  - Implement system uptime and load average collection.
+  - [x] Implement CPU collection.
+  - [x] Implement memory and swap collection.
+  - [x] Implement process information collection.
+  - [x] Implement system uptime and load average collection.
 
 - [ ] **Phase 3 — Metrics engine**
 
-  - Implement CPU utilization calculations.
-  - Implement per-core utilization.
-  - Implement process CPU utilization.
-  - Introduce shared metrics and synchronization.
+  - [x] Implement CPU utilization calculations.
+  - [] Implement per-core utilization.
+  - [] Implement process CPU utilization.
+  - [] Introduce shared metrics and synchronization.
 
 - [ ] **Phase 4 — Daemon**
 
-  - Implement daemon initialization.
-  - Implement periodic collection.
-  - Integrate the metrics engine.
-  - Implement controlled shutdown.
+  - [] Implement daemon initialization.
+  - [] Implement periodic collection.
+  - [] Integrate the metrics engine.
+  - [] Implement controlled shutdown.
 
 - [ ] **Phase 5 — IPC communication**
 
-  - Implement Unix Domain Sockets.
-  - Define the communication protocol.
-  - Implement client connection management.
-  - Support multiple simultaneous clients.
+  - [] Implement Unix Domain Sockets.
+  - [] Define the communication protocol.
+  - [] Implement client connection management.
+  - [] Support multiple simultaneous clients.
 
 - [ ] **Phase 6 — Security and process management**
 
-  - Implement client identification.
-  - Implement authorization mechanisms.
-  - Implement controlled process termination.
-  - Validate permissions and administrative operations.
+  - [] Implement client identification.
+  - [] Implement authorization mechanisms.
+  - [] Implement controlled process termination.
+  - [] Validate permissions and administrative operations.
 
 - [ ] **Phase 7 — CLI**
 
-  - Implement daemon communication.
-  - Display system metrics.
-  - Display process information.
-  - Provide authorized process management commands.
+  - [] Implement daemon communication.
+  - [] Display system metrics.
+  - [] Display process information.
+  - [] Provide authorized process management commands.
 
 - [ ] **Phase 8 — GUI**
 
-  - Integrate SDL3.
-  - Integrate Dear ImGui.
-  - Implement the monitoring dashboard.
-  - Display system and process information.
-  - Integrate process administration controls.
+  - [] Integrate SDL3.
+  - [] Integrate Dear ImGui.
+  - [] Implement the monitoring dashboard.
+  - [] Display system and process information.
+  - [] Integrate process administration controls.
 
 - [ ] **Phase 9 — Extended monitoring**
 
-  - Add disk monitoring.
-  - Add network monitoring.
-  - Add temperature monitoring.
-  - Improve performance and reliability.
+  - [] Add disk monitoring.
+  - [] Add network monitoring.
+  - [] Add temperature monitoring.
+  - [] Improve performance and reliability.
 
 ---
 
