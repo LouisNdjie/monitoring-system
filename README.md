@@ -484,12 +484,12 @@ Development will progress through clearly defined stages.
   - [x] Implement process information collection.
   - [x] Implement system uptime and load average collection.
 
-- [ ] **Phase 3 — Metrics engine**
+- [x] **Phase 3 — Metrics engine**
 
   - [x] Implement CPU utilization calculations.
   - [x] Implement per-core utilization.
   - [x] Implement process CPU utilization.
-  - [ ] Introduce shared metrics and synchronization.
+  - [x] Introduce shared metrics and synchronization.
 
 - [ ] **Phase 4 — Daemon**
 

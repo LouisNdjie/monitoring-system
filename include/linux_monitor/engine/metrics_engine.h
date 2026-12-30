@@ -7,7 +7,6 @@
 #include "../core/metrics.h"
 #include "../collectors/cpu.h"
 
-#define MAX_CPU_CORES 256
 
 typedef struct MetricsEngine {
     CpuStat previousCpuStat;
