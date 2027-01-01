@@ -252,6 +252,8 @@ add_unit_test(test_memory tests/unit/collectors/test_memory.c)
 add_unit_test(test_process tests/unit/collectors/test_process.c)
 add_unit_test(test_metrics_engine tests/unit/engine/test_metrics_engine.c)
 add_unit_test(test_metrics tests/unit/core/test_metrics.c)
+add_unit_test(test_daemon tests/unit/daemon/test_daemon.c)
+target_sources(test_daemon PRIVATE src/daemon/daemon.c)
 endif()
 
 
