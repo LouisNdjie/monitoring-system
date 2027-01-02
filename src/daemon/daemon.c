@@ -38,13 +38,13 @@ int daemonCollect(Sample* sample){
     if (getCpuConstant(&sample->cpuStat) != 0)
         return -1;
 
-    if (getCpuCoreStats(&sample->cores, MAX_CPU_CORES,&sample->coreCount) != 0)
+    if (getCpuCoreStats(sample->cores, MAX_CPU_CORES,&sample->coreCount) != 0)
         return -1;
 
-    if (getMemoryInfo(&sample->memoryInfo) != 0)
+    if (getMemoryAllInfo(&sample->memoryInfo) != 0)
         return -1;
 
-    if ((sample->processCount = process_collect(&sample->processes, MAX_PROCESSES)) < 0)
+    if ((sample->processCount = process_collect(sample->processes, MAX_PROCESSES)) < 0)
         return -1;
 
     return 0;
@@ -65,10 +65,10 @@ int daemonRun(Daemon *daemon, Sample* sample, unsigned int iterations){
 
         printf("Coeurs : %zu | Memoire utilisee : %llu kB | Processus : %d\n",
                sample->coreCount,
-               (unsigned long long)sample->memory.used,
+               (unsigned long long)sample->memoryInfo.used,
                sample->processCount);
 
-        fflsuh(stdout);
+        fflush(stdout);
     }
          
     return 0;
