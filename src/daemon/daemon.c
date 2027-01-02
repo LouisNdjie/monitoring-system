@@ -52,7 +52,7 @@ int daemonCollect(Sample* sample){
 
 // Implementation for daemon run
 int daemonRun(Daemon *daemon, Sample* sample, unsigned int iterations){
-    if(daemon == NULL || sample == NULL || iterations == 0)
+    if(daemon == NULL || sample == NULL)
         return -1;
 
     for(unsigned int i = 0; iterations == 0 || i < iterations; i++){
