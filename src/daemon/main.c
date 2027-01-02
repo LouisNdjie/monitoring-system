@@ -6,6 +6,7 @@
 int main(void)
 {
     Daemon daemon;
+    static Sample sample;
 
     if (daemonInit(&daemon, 1) != 0) {
         fprintf(stderr, "Echec de l'initialisation du daemon\n");
@@ -14,6 +15,8 @@ int main(void)
 
     printf("Daemon initialisé\n");
 
+    int status = daemonRun(&daemon, &sample, 0);
+
     daemonDestroy(&daemon);
-    return EXIT_SUCCESS;
+    return status == 0 ? EXIT_SUCCESS : EXIT_FAILURE;
 }
