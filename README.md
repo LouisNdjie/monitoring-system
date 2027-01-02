@@ -494,7 +494,7 @@ Development will progress through clearly defined stages.
 - [ ] **Phase 4 — Daemon**
 
   - [x] Implement daemon initialization.
-  - [ ] Implement periodic collection.
+  - [x] Implement periodic collection.
   - [ ] Integrate the metrics engine.
   - [ ] Implement controlled shutdown.
 
