@@ -30,7 +30,7 @@ static void test_collecte(void **state) {
 
     assert_int_equal(daemonCollect(&sample), 0);
     assert_true(sample.coreCount > 0);
-    assert_true(sample.memory.total > 0);
+    assert_true(sample.memoryInfo.total > 0);
     assert_true(sample.processCount > 0);
 }
 
